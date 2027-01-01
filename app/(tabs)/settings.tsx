@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity } from 'react-native';
+import { Alert, Linking, View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Info, Pencil, Layers, Smartphone, Database } from 'lucide-react-native';
 import { colors, radius, spacing } from '@/constants/theme';
@@ -90,6 +90,15 @@ export default function SettingsScreen() {
           <Row label="Engine" value="SVG (Expo web-compatible)" />
           <Row label="Apple Pencil" value="Native build uses PencilKit" />
         </Section>
+        <TouchableOpacity
+          accessibilityRole="link"
+          style={styles.row}
+          onPress={() => Linking.openURL('mailto:support@jot.rocks?subject=%5BOverlay%20Bolt%5D%20App%20support').catch(() =>
+            Alert.alert('App support', 'Email support@jot.rocks and mention Overlay Bolt.'),
+          )}
+        >
+          <Text style={styles.rowLabel}>Email app support</Text>
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
